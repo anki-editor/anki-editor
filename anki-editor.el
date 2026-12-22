@@ -612,7 +612,8 @@ If the string starts with '# raw', return the string as is."
   (if (and (stringp src) (string-prefix-p "# raw" src))
       (replace-regexp-in-string "^# raw[ \t\n]*" "" src)
     (let ((ext-plist (org-combine-plists
-                      (org-export-get-environment anki-editor--ox-anki-html-backend t)
+                      (org-export-get-environment anki-editor--ox-anki-html-backend
+                                                  (not (org-before-first-heading-p)))
                       anki-editor--ox-export-ext-plist)))
       (or (org-export-string-as
            src
